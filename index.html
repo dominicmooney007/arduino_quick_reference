@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Essential Functions & Structures Reference Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 2px solid #e9ecef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        nav button {
+            padding: 8px 16px;
+            border: none;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #667eea;
+        }
+
+        nav button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-size: 2em;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .function-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .function-card:hover {
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .function-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .function-card p {
+            margin-bottom: 10px;
+            color: #5a6c7d;
+        }
+
+        code {
+            background: #2c3e50;
+            color: #e7f1ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2c3e50;
+            color: #e7f1ff;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .syntax {
+            color: #95a5a6;
+            font-style: italic;
+            margin: 10px 0;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tip strong {
+            color: #856404;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .pin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .pin-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .pin-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .pin-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            nav {
+                padding: 15px 20px;
+            }
+            
+            nav button {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔌 Arduino Essential Functions & Structures</h1>
+            <p>Your comprehensive reference guide for Arduino programming</p>
+        </header>
+        
+        <nav>
+            <button class="nav-btn active" onclick="showSection('core')">Core Structure</button>
+            <button class="nav-btn" onclick="showSection('digital')">Digital I/O</button>
+            <button class="nav-btn" onclick="showSection('analog')">Analog I/O</button>
+            <button class="nav-btn" onclick="showSection('time')">Time Functions</button>
+            <button class="nav-btn" onclick="showSection('serial')">Serial</button>
+            <button class="nav-btn" onclick="showSection('math')">Math</button>
+            <button class="nav-btn" onclick="showSection('datatypes')">Data Types</button>
+            <button class="nav-btn" onclick="showSection('control')">Control</button>
+            <button class="nav-btn" onclick="showSection('operators')">Operators</button>
+            <button class="nav-btn" onclick="showSection('tips')">Tips</button>
+            <button class="nav-btn" onclick="showSection('pins')">Pin Reference</button>
+        </nav>
+        
+        <div class="content">
+            <!-- Core Structure Section -->
+            <div id="core" class="section active">
+                <h2>Core Structure</h2>
+                <div class="function-card">
+                    <h4>Basic Program Structure</h4>
+                    <p>Every Arduino program requires these two functions:</p>
+                    <pre><code>void setup() {
+  // Runs once when Arduino starts
+  // Initialize pins, serial communication, libraries
+}
+
+void loop() {
+  // Runs continuously after setup()
+  // Main program logic goes here
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Digital I/O Section -->
+            <div id="digital" class="section">
+                <h2>Digital Input/Output</h2>
+                
+                <div class="function-card">
+                    <h4>pinMode()</h4>
+                    <p>Configures a pin as input or output.</p>
+                    <div class="syntax">Syntax: pinMode(pin, mode);</div>
+                    <pre><code>// Modes: INPUT, OUTPUT, INPUT_PULLUP
+pinMode(13, OUTPUT);  // Set pin 13 as output
+pinMode(7, INPUT_PULLUP);  // Enable internal pull-up resistor</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>digitalWrite()</h4>
+                    <p>Sets a digital pin HIGH (5V) or LOW (0V).</p>
+                    <div class="syntax">Syntax: digitalWrite(pin, value);</div>
+                    <pre><code>digitalWrite(13, HIGH);  // Turn on LED on pin 13
+digitalWrite(13, LOW);   // Turn off LED on pin 13</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>digitalRead()</h4>
+                    <p>Reads the state of a digital pin.</p>
+                    <div class="syntax">Syntax: int state = digitalRead(pin);</div>
+                    <pre><code>if (digitalRead(2) == HIGH) {
+  // Button is pressed
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Analog I/O Section -->
+            <div id="analog" class="section">
+                <h2>Analog Input/Output</h2>
+                
+                <div class="function-card">
+                    <h4>analogRead()</h4>
+                    <p>Reads analog voltage (0-5V) as a value from 0-1023.</p>
+                    <div class="syntax">Syntax: int value = analogRead(pin);</div>
+                    <pre><code>int potValue = analogRead(A0);  // Read from analog pin 0
+// Returns value between 0 and 1023</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>analogWrite()</h4>
+                    <p>Outputs PWM signal (0-255) on PWM-capable pins (~).</p>
+                    <div class="syntax">Syntax: analogWrite(pin, value);</div>
+                    <pre><code>analogWrite(9, 128);  // 50% duty cycle on pin 9
+analogWrite(6, 255);  // Maximum (100%) on pin 6</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>analogReference()</h4>
+                    <p>Sets reference voltage for analog input.</p>
+                    <div class="syntax">Syntax: analogReference(type);</div>
+                    <pre><code>// Types: DEFAULT, INTERNAL, EXTERNAL
+analogReference(INTERNAL);  // Use internal reference</code></pre>
+                </div>
+            </div>
+
+            <!-- Time Functions Section -->
+            <div id="time" class="section">
+                <h2>Time Functions</h2>
+                
+                <div class="function-card">
+                    <h4>delay()</h4>
+                    <p>Pauses program execution (blocking).</p>
+                    <div class="syntax">Syntax: delay(milliseconds);</div>
+                    <pre><code>delay(1000);  // Wait 1 second
+delay(500);   // Wait half a second</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>delayMicroseconds()</h4>
+                    <p>Precise microsecond delay.</p>
+                    <div class="syntax">Syntax: delayMicroseconds(microseconds);</div>
+                    <pre><code>delayMicroseconds(50);  // Wait 50 microseconds</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>millis()</h4>
+                    <p>Returns milliseconds since Arduino started (non-blocking timing).</p>
+                    <div class="syntax">Syntax: unsigned long time = millis();</div>
+                    <pre><code>unsigned long currentTime = millis();
+
+// Non-blocking delay example:
+if (millis() - previousTime >= interval) {
+  previousTime = millis();
+  // Do something
+}</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>micros()</h4>
+                    <p>Returns microseconds since Arduino started.</p>
+                    <div class="syntax">Syntax: unsigned long time = micros();</div>
+                    <pre><code>unsigned long currentMicros = micros();</code></pre>
+                </div>
+            </div>
+
+            <!-- Serial Communication Section -->
+            <div id="serial" class="section">
+                <h2>Serial Communication</h2>
+                
+                <div class="function-card">
+                    <h4>Serial.begin()</h4>
+                    <p>Initializes serial communication.</p>
+                    <div class="syntax">Syntax: Serial.begin(baudRate);</div>
+                    <pre><code>Serial.begin(9600);   // Common baud rate
+Serial.begin(115200); // Faster communication</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Serial.print() / Serial.println()</h4>
+                    <p>Sends data to serial monitor.</p>
+                    <pre><code>Serial.print("Temperature: ");
+Serial.print(temp);
+Serial.println(" C");  // Adds newline</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Serial.read()</h4>
+                    <p>Reads incoming serial data.</p>
+                    <pre><code>if (Serial.available() > 0) {
+  char incomingByte = Serial.read();
+}</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Serial.available()</h4>
+                    <p>Returns number of bytes available to read.</p>
+                    <pre><code>int bytesAvailable = Serial.available();</code></pre>
+                </div>
+            </div>
+
+            <!-- Mathematical Functions Section -->
+            <div id="math" class="section">
+                <h2>Mathematical Functions</h2>
+                
+                <div class="function-card">
+                    <h4>Basic Math Functions</h4>
+                    <pre><code>min(x, y)          // Returns smaller value
+max(x, y)          // Returns larger value
+abs(x)             // Absolute value
+constrain(x, a, b) // Limits value to range [a, b]
+pow(base, exp)     // Power calculation
+sqrt(x)            // Square root</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>random()</h4>
+                    <p>Generates pseudo-random numbers.</p>
+                    <pre><code>randomSeed(analogRead(0));  // Seed with unconnected pin
+long randNum = random(100);  // 0 to 99
+long randNum = random(10, 20);  // 10 to 19</code></pre>
+                </div>
+            </div>
+
+            <!-- Data Types Section -->
+            <div id="datatypes" class="section">
+                <h2>Data Types & Variables</h2>
+                
+                <div class="function-card">
+                    <h4>Common Data Types</h4>
+                    <pre><code>boolean state = true;       // true/false (1 byte)
+byte b = 255;              // 0-255 (1 byte)
+int counter = -32768;      // -32,768 to 32,767 (2 bytes)
+unsigned int uInt = 65535; // 0-65,535 (2 bytes)
+long bigNum = 2147483647;  // ±2,147,483,647 (4 bytes)
+float decimal = 3.14;      // Floating point (4 bytes)
+char letter = 'A';         // Single character (1 byte)
+String text = "Hello";     // Text string (variable size)</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Arrays</h4>
+                    <pre><code>int myArray[5] = {2, 4, 6, 8, 10};
+int sensorValues[3];  // Declare without initializing
+sensorValues[0] = analogRead(A0);  // Access element</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Constants</h4>
+                    <pre><code>const int ledPin = 13;     // Cannot be changed
+#define BUFFER_SIZE 64     // Preprocessor constant</code></pre>
+                </div>
+            </div>
+
+            <!-- Control Structures Section -->
+            <div id="control" class="section">
+                <h2>Control Structures</h2>
+                
+                <div class="function-card">
+                    <h4>Conditionals</h4>
+                    <pre><code>if (condition) {
+  // Code if true
+} else if (anotherCondition) {
+  // Code if first false, this true
+} else {
+  // Code if all false
+}
+
+switch (variable) {
+  case 1:
+    // Code for case 1
+    break;
+  case 2:
+    // Code for case 2
+    break;
+  default:
+    // Default code
+    break;
+}</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Loops</h4>
+                    <pre><code>// For loop
+for (int i = 0; i < 10; i++) {
+  // Runs 10 times
+}
+
+// While loop
+while (condition) {
+  // Runs while condition is true
+}
+
+// Do-while loop
+do {
+  // Runs at least once
+} while (condition);</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Loop Control</h4>
+                    <pre><code>break;     // Exit loop immediately
+continue;  // Skip to next iteration
+return;    // Exit function</code></pre>
+                </div>
+            </div>
+
+            <!-- Operators Section -->
+            <div id="operators" class="section">
+                <h2>Comparison & Boolean Operators</h2>
+                
+                <div class="function-card">
+                    <h4>Comparison Operators</h4>
+                    <pre><code>==  // Equal to
+!=  // Not equal to
+<   // Less than
+>   // Greater than
+<=  // Less than or equal to
+>=  // Greater than or equal to</code></pre>
+                </div>
+
+                <div class="function-card">
+                    <h4>Boolean Operators</h4>
+                    <pre><code>&&  // AND
+||  // OR
+!   // NOT
+
+if (x > 0 && x < 10) {  // Both conditions must be true
+if (buttonA || buttonB) {  // Either condition can be true
+if (!buttonPressed) {  // Inverts boolean value</code></pre>
+                </div>
+            </div>
+
+            <!-- Tips Section -->
+            <div id="tips" class="section">
+                <h2>Memory Optimization & Debugging</h2>
+                
+                <div class="function-card">
+                    <h4>Memory Optimization Tips</h4>
+                    <ul>
+                        <li>Use appropriate data types (don't use <code>int</code> if <code>byte</code> suffices)</li>
+                        <li>Store strings in program memory: <code>F("String")</code></li>
+                        <li>Use <code>const</code> for values that don't change</li>
+                        <li>Minimize global variables</li>
+                        <li>Avoid using String class for memory-constrained projects</li>
+                        <li>Use PROGMEM for large constant arrays</li>
+                    </ul>
+                </div>
+
+                <div class="function-card">
+                    <h4>Debugging Techniques</h4>
+                    <ul>
+                        <li>Use <code>Serial.print()</code> liberally during development</li>
+                        <li>LED indicators for program state</li>
+                        <li>Check wiring with <code>pinMode()</code> and simple blink tests</li>
+                        <li>Verify power supply voltage</li>
+                        <li>Use pull-up/pull-down resistors for inputs</li>
+                        <li>Check for integer overflow in calculations</li>
+                        <li>Monitor free memory with <code>freeMemory()</code> function</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pin Reference Section -->
+            <div id="pins" class="section">
+                <h2>Quick Reference - Pin Capabilities</h2>
+                
+                <div class="function-card">
+                    <h4>Arduino Uno Pin Map</h4>
+                    <table class="pin-table">
+                        <tr>
+                            <th>Function</th>
+                            <th>Pins</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Digital I/O</strong></td>
+                            <td>Pins 0-13</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PWM (~)</strong></td>
+                            <td>Pins 3, 5, 6, 9, 10, 11</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Analog Input</strong></td>
+                            <td>A0-A5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hardware Serial</strong></td>
+                            <td>0 (RX), 1 (TX)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>External Interrupts</strong></td>
+                            <td>2, 3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SPI</strong></td>
+                            <td>10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>I2C</strong></td>
+                            <td>A4 (SDA), A5 (SCL)</td>
+                        </tr>
+                    </table>
+                    <div class="tip">
+                        <strong>Remember:</strong> Pins 0 and 1 are used for serial communication - avoid using them if using Serial Monitor!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
